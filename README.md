@@ -1,16 +1,16 @@
-# OwnPearl 0.1.1 для HiveOS и Kryptex
+# OwnPearl 0.1.2 для HiveOS и Kryptex
 
 Форк [Nacre Miner](https://github.com/andrii-stasiuk/nacre-miner/tree/705a0605a6356747612d7a35f1b0b0b62b43e1c6) по лицензии MIT. Код SRBMiner и его бинарник не используются. Нет комиссии разработчика и переключения кошелька. Правила начислений, комиссии пула и конвертации определяет Kryptex.
 
-[HiveOS installation archive](https://github.com/vladbegin/ownpearl/releases/download/v0.1.1/ownpearl-0.1.1.tar.gz) · [Source code](https://github.com/vladbegin/ownpearl/releases/download/v0.1.1/ownpearl-0.1.1-source.tar.gz)
+[HiveOS installation archive](https://github.com/vladbegin/ownpearl/releases/download/v0.1.2/ownpearl-0.1.2.tar.gz) · [Source code](https://github.com/vladbegin/ownpearl/releases/download/v0.1.2/ownpearl-0.1.2-source.tar.gz)
 
 GPU hashrate and live share acceptance are unverified.
 
 ## Сборка
 
-Нужны Docker с поддержкой linux/amd64, Git внутри образа и интернет. В каталоге исходников выполните `bash build.sh`. Установочный файл появится в `out/ownpearl-0.1.1.tar.gz` после проверки сериализации доказательства и расчёта seed. Архив исходников нельзя устанавливать как майнер.
+Нужны Docker с поддержкой linux/amd64, Git внутри образа и интернет. В каталоге исходников выполните `bash build.sh`. Установочный файл появится в `out/ownpearl-0.1.2.tar.gz` после проверки сериализации доказательства и расчёта seed. Архив исходников нельзя устанавливать как майнер.
 
-Сборка использует CUDA 12.8 и официальный [код Pearl](https://github.com/pearl-research-labs/pearl/tree/42dcf7777af880e4de14fe8334b35a76080aa64c). Архитектуры для CMP 50HX и RTX 5060 Ti — sm_75 и sm_120. Нужен драйвер, с которым все карты видны в nvidia-smi. Версии 5060 Ti с 8 и 16 ГБ используют один код. При сборке доказательств каждая карта дополнительно расходует несколько ГБ системной памяти.
+Сборка использует CUDA 12.8 и официальный [код Pearl](https://github.com/pearl-research-labs/pearl/tree/42dcf7777af880e4de14fe8334b35a76080aa64c). Архитектуры для CMP 50HX и RTX 5060 Ti — sm_75 и sm_120. Нужен драйвер, с которым все карты видны в nvidia-smi. Версии 5060 Ti с 8 и 16 ГБ используют один код. В режиме пула версии 0.1.2 матрицы уменьшены до 32768 × 4096. Процессы строят доказательства по очереди, обрабатывая одну матрицу за раз. На время подготовки и отправки шары поиск на этой карте приостанавливается. Скорость и приём шар нужно проверить на риге.
 
 ## Установка на риг
 
@@ -18,7 +18,7 @@ GPU hashrate and live share acceptance are unverified.
 
 ```bash
 mkdir -p /hive/miners/custom
-tar -xzf /tmp/ownpearl-0.1.1.tar.gz -C /hive/miners/custom
+tar -xzf /tmp/ownpearl-0.1.2.tar.gz -C /hive/miners/custom
 /hive/miners/custom/ownpearl/bin/nacre-miner --self-test
 nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
 ```
